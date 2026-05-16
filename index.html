@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Model Canvas - {{ empresa.nome }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>{{ empresa.nome }}</h1>
+    </header>
+
+    <div class="main-layout">
+        
+        <nav class="sidebar-menu" aria-label="Menu de Navegação Principal">
+            <ul>
+                <li><a href="#sobre" class="menu-link">Sobre a Empresa</a></li>
+                <li><a href="#missao" class="menu-link">Missão</a></li>
+                <li><a href="#canvas" class="menu-link">Canvas de Negócio</a></li>
+            </ul>
+        </nav>
+
+        <main class="content-panel">
+            
+            <section id="sobre" class="text-section">
+                <h2>Sobre a Empresa</h2>
+                <p>{{ empresa.sobre }}</p>
+            </section>
+
+            <section id="missao" class="text-section">
+                <h2>Missão</h2>
+                <p>{{ empresa.missao }}</p>
+            </section>
+
+            <section id="canvas" class="canvas-section">
+                <h2>Business Model Canvas</h2>
+                <div class="canvas-grid">
+                    
+                    <div class="block parcerias">
+                        <h3>Parcerias-Chave</h3>
+                        <p>{{ empresa.canvas.parcerias }}</p>
+                    </div>
+
+                    <div class="column-group">
+                        <div class="block atividades">
+                            <h3>Atividades-Chave</h3>
+                            <p>{{ empresa.canvas.atividades }}</p>
+                        </div>
+                        <div class="block recursos">
+                            <h3>Recursos-Chave</h3>
+                            <p>{{ empresa.canvas.recursos }}</p>
+                        </div>
+                    </div>
+
+                    <div class="block proposta">
+                        <h3>Proposta de Valor</h3>
+                        <p>{{ empresa.canvas.proposta }}</p>
+                    </div>
+
+                    <div class="column-group">
+                        <div class="block relacionamento">
+                            <h3>Relacionamento</h3>
+                            <p>{{ empresa.canvas.relacionamento }}</p>
+                        </div>
+                        <div class="block canais">
+                            <h3>Canais</h3>
+                            <p>{{ empresa.canvas.canais }}</p>
+                        </div>
+                    </div>
+
+                    <div class="block segmentos">
+                        <h3>Segmentos de Clientes</h3>
+                        <p>{{ empresa.canvas.segmentos }}</p>
+                    </div>
+
+                    <div class="block custos">
+                        <h3>Estrutura de Custos</h3>
+                        <p>{{ empresa.canvas.custos }}</p>
+                    </div>
+
+                    <div class="block receitas">
+                        <h3>Fontes de Receita</h3>
+                        <p>{{ empresa.canvas.receitas }}</p>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>UC Desenvolvimento de Sistemas &copy; 2026</p>
+            <span class="signature">By Vegni</span>
+        </div>
+    </footer>
+
+</body>
+</html>
